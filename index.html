@@ -1,106 +1,177 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>포켓몬 사진 맞추기 퀴즈</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="container">
-    <section id="setup-screen" class="panel setup-panel">
-      <div class="setup-deco setup-deco-red"></div>
-      <div class="setup-deco setup-deco-blue"></div>
-
-      <div class="setup-hero">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>포켓몬 퀴즈</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="dot">
+    <main class="container">
+      <section id="intro-screen" class="panel intro-panel">
         <p class="setup-badge">POKEMON QUIZ</p>
-        <h1>포켓몬 사진 맞추기 퀴즈</h1>
-        <p class="setup-subtitle">세대와 문제 수를 선택하고 시작하세요.</p>
+        <h1>포켓몬 퀴즈</h1>
+        <p class="setup-subtitle">포켓몬 도감을 맞춰보세요.</p>
         <div class="ball-showcase" aria-hidden="true">
-          <img class="ball ball-poke" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="" />
-          <img class="ball ball-great" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png" alt="" />
-          <img class="ball ball-ultra" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png" alt="" />
-          <img class="ball ball-master" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png" alt="" />
+          <img
+            class="ball ball-poke"
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
+            alt=""
+          />
+          <img
+            class="ball ball-great"
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png"
+            alt=""
+          />
+          <img
+            class="ball ball-ultra"
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png"
+            alt=""
+          />
+          <img
+            class="ball ball-master"
+            src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png"
+            alt=""
+          />
         </div>
-      </div>
-
-      <div class="setup-block">
-        <h2>세대 선택 (중복 가능)</h2>
-        <div class="generation-grid">
-          <label><input type="checkbox" name="generation" value="1" checked /> 1세대</label>
-          <label><input type="checkbox" name="generation" value="2" checked /> 2세대</label>
-          <label><input type="checkbox" name="generation" value="3" checked /> 3세대</label>
-          <label><input type="checkbox" name="generation" value="4" checked /> 4세대</label>
-          <label><input type="checkbox" name="generation" value="5" checked /> 5세대</label>
-          <label><input type="checkbox" name="generation" value="6" checked /> 6세대</label>
-          <label><input type="checkbox" name="generation" value="7" checked /> 7세대</label>
-          <label><input type="checkbox" name="generation" value="8" checked /> 8세대</label>
-          <label><input type="checkbox" name="generation" value="9" checked /> 9세대</label>
-        </div>
-      </div>
-
-      <div class="setup-block">
-        <h2>퀴즈 수</h2>
-        <input id="quiz-count-input" type="number" min="1" max="100" value="10" />
-      </div>
-
-      <div class="setup-block">
-        <label class="setup-option">
-          <input id="easy-mode-input" type="checkbox" />
-          이지 모드 (선택지 타입 색상 힌트)
-        </label>
-      </div>
-
-      <div class="setup-block">
-        <label class="setup-option">
-          <input id="blackout-mode-input" type="checkbox" checked />
-          검은색 모드로 문제 내기
-        </label>
-      </div>
-
-      <p id="setup-error" class="setup-error"></p>
-      <button id="start-btn" class="primary-btn">퀴즈 시작</button>
-    </section>
-
-    <section id="quiz-screen" class="panel" hidden>
-      <h1>포켓몬 사진 맞추기 퀴즈</h1>
-
-      <section class="status">
-        <p>문제: <span id="round">0</span> / <span id="total">10</span></p>
-        <p>점수: <span id="score">0</span></p>
+        <button id="intro-start-btn" class="primary-btn">퀴즈 시작하기</button>
       </section>
 
-      <section class="quiz-card">
-        <div id="pause-overlay" class="pause-overlay" hidden>일시정지</div>
-        <div class="timer-wrap" aria-label="남은 시간">
-          <div id="timer-bar" class="timer-bar"></div>
+      <section id="setup-screen" class="panel setup-panel" hidden>
+        <div class="setup-hero">
+          <p class="setup-badge">POKEMON QUIZ</p>
+          <h1>퀴즈 설정</h1>
+          <p class="setup-subtitle">세대와 문제 수를 선택하고 시작하세요.</p>
         </div>
-        <img id="pokemon-image" alt="포켓몬 퀴즈 이미지" />
-        <p id="result-message" class="message">정답을 골라보세요!</p>
-        <div id="choices" class="choices"></div>
+
+        <div class="setup-block">
+          <h2>세대 선택 (중복 가능)</h2>
+          <div class="generation-grid">
+            <label
+              ><input type="checkbox" name="generation" value="1" checked />
+              1세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="2" checked />
+              2세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="3" checked />
+              3세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="4" checked />
+              4세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="5" checked />
+              5세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="6" checked />
+              6세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="7" checked />
+              7세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="8" checked />
+              8세대</label
+            >
+            <label
+              ><input type="checkbox" name="generation" value="9" checked />
+              9세대</label
+            >
+          </div>
+        </div>
+
+        <div class="setup-block">
+          <h2>퀴즈 수</h2>
+          <input
+            id="quiz-count-input"
+            type="number"
+            min="1"
+            max="100"
+            value="10"
+          />
+        </div>
+
+        <div class="setup-block">
+          <h2>시간 제한</h2>
+          <select id="time-limit-input">
+            <option value="5" selected>5초</option>
+            <option value="10">10초</option>
+          </select>
+        </div>
+
+        <div class="setup-block">
+          <label class="setup-option">
+            <input id="easy-mode-input" type="checkbox" />
+            이지 모드 (선택지 타입 힌트)
+          </label>
+        </div>
+
+        <div class="setup-block">
+          <label class="setup-option">
+            <input id="blackout-mode-input" type="checkbox" checked />
+            검은색 모드로 문제 내기
+          </label>
+        </div>
+
+        <p id="setup-error" class="setup-error"></p>
+        <div class="setup-actions">
+          <button id="setup-back-btn" class="secondary-action">홈으로</button>
+          <button id="start-btn" class="primary-btn">퀴즈 시작</button>
+        </div>
       </section>
 
-      <div class="actions">
-        <button id="next-btn" disabled>다음 문제</button>
-        <button id="pause-btn">일시정지</button>
-        <button id="home-btn" class="secondary-action">홈으로</button>
-        <button id="restart-btn">다시 시작</button>
-      </div>
-    </section>
-  </main>
+      <section id="quiz-screen" class="panel" hidden>
+        <h1>포켓몬 사진 맞추기 퀴즈</h1>
 
-  <div id="result-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-card">
-      <h2 id="modal-title">퀴즈 결과</h2>
-      <p id="modal-score" class="modal-score"></p>
-      <p id="modal-comment" class="modal-comment"></p>
-      <div class="modal-actions">
-        <button id="modal-restart-btn">같은 설정으로 다시</button>
-        <button id="modal-settings-btn" class="secondary">설정으로</button>
+        <section class="status">
+          <p>문제: <span id="round">0</span> / <span id="total">10</span></p>
+          <p>점수: <span id="score">0</span></p>
+        </section>
+
+        <section class="quiz-card">
+          <div id="pause-overlay" class="pause-overlay" hidden>일시정지</div>
+          <div class="timer-wrap" aria-label="남은 시간">
+            <div id="timer-bar" class="timer-bar"></div>
+          </div>
+          <img id="pokemon-image" alt="포켓몬 퀴즈 이미지" />
+          <p id="result-message" class="message">정답을 골라보세요!</p>
+          <div id="choices" class="choices"></div>
+        </section>
+
+        <div class="actions">
+          <button id="next-btn" disabled>다음 문제</button>
+          <button id="pause-btn">일시정지</button>
+          <button id="home-btn" class="secondary-action">홈으로</button>
+          <button id="restart-btn">다시 시작</button>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="result-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="modal-title">퀴즈 결과</h2>
+        <p id="modal-score" class="modal-score"></p>
+        <p id="modal-comment" class="modal-comment"></p>
+        <div class="modal-actions">
+          <button id="modal-restart-btn">같은 설정으로 다시</button>
+          <button id="modal-settings-btn" class="secondary">홈으로</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <script src="app.js"></script>
-</body>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>
